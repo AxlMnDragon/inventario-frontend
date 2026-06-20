@@ -1,0 +1,135 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Productos</h1>
+      <p>Catalogo comercial, costos, precios y stock disponible</p>
+    </div>
+    <button class="btn-primary" (click)="abrirNuevo()">+ Nuevo producto</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por producto, SKU, proveedor, categoria o marca..." />
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="mensaje">{{ mensaje }}</div>
+
+  <div class="form-card" *ngIf="mostrarFormulario">
+    <div class="form-title">{{ editando ? 'Editar producto' : 'Nuevo producto' }}</div>
+    <div class="form-grid">
+      <div class="field wide">
+        <label>Producto</label>
+        <input type="text" [(ngModel)]="form.nombreProducto" placeholder="Ej. Laptop Lenovo ThinkPad E14" />
+      </div>
+      <div class="field">
+        <label>Precio compra</label>
+        <input type="number" min="0" step="0.01" [(ngModel)]="form.precioCompra" />
+      </div>
+      <div class="field">
+        <label>Precio venta</label>
+        <input type="number" min="0" step="0.01" [(ngModel)]="form.precioVenta" />
+      </div>
+      <div class="field">
+        <label>Proveedor</label>
+        <select [(ngModel)]="form.idProveedor">
+          <option [ngValue]="null">Seleccionar proveedor</option>
+          <option *ngFor="let proveedor of proveedoresActivos()" [ngValue]="proveedor.idProveedor">
+            {{ proveedor.nombreProveedor }}
+          </option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Categoria</label>
+        <select [(ngModel)]="form.idCategoria">
+          <option [ngValue]="null">Seleccionar categoría</option>
+          <option *ngFor="let categoria of categoriasActivas()" [ngValue]="categoria.idCategoria">
+            {{ categoria.nombre }}
+          </option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Marca</label>
+        <select [(ngModel)]="form.idMarca">
+          <option [ngValue]="null">Seleccionar marca</option>
+          <option *ngFor="let marca of marcasActivas()" [ngValue]="marca.idMarca">
+            {{ marca.nombre }}
+          </option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Almacen</label>
+        <select [(ngModel)]="form.idAlmacen">
+          <option [ngValue]="null">Seleccionar almacen</option>
+          <option *ngFor="let almacen of almacenesActivos()" [ngValue]="almacen.idAlmacen">
+            {{ almacen.nombre }}
+          </option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Stock</label>
+        <input type="number" min="0" max="999" step="1" [(ngModel)]="form.stock" />
+      </div>
+      <div class="field">
+        <label>Stock mínimo</label>
+        <input type="number" min="0" step="1" [(ngModel)]="form.stockMinimo" />
+      </div>
+      <div class="field">
+        <label>Stock máximo</label>
+        <input type="number" min="0" max="999" step="1" [(ngModel)]="form.stockMaximo" />
+      </div>
+      <div class="field wide">
+        <label>Descripción</label>
+        <input type="text" [(ngModel)]="form.descripcion" />
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select [(ngModel)]="form.estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+      </button>
+      <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="cargando">Cargando productos...</div>
+
+  <div class="table-card" *ngIf="!cargando">
+    <table *ngIf="productosFiltrados().length > 0">
+      <thead>
+        <tr>
+          <th>SKU</th><th>Producto</th><th>Marca</th><th>Almacen</th><th>Proveedor</th><th>Categoria</th><th>Compra</th><th>Venta</th><th>Margen</th><th>Rent.</th><th>Stock</th><th>Estado</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let producto of productosFiltrados(); trackBy: trackById">
+          <td>{{ producto.sku }}</td>
+          <td>{{ producto.nombreProducto }}</td>
+          <td>{{ producto.marca?.nombre || '-' }}</td>
+          <td>{{ producto.almacen?.nombre || '-' }}</td>
+          <td>{{ producto.proveedor?.nombreProveedor || '-' }}</td>
+          <td>{{ producto.categoria?.nombre || '-' }}</td>
+          <td>S/ {{ producto.precioCompra | number:'1.2-2' }}</td>
+          <td>S/ {{ producto.precioVenta | number:'1.2-2' }}</td>
+          <td>S/ {{ margen(producto) | number:'1.2-2' }}</td>
+          <td>{{ producto.rentabilidad | number:'1.1-1' }}%</td>
+          <td><span [class]="stockClase(producto)">{{ producto.stock }}</span></td>
+          <td>
+            <span class="estado activo" *ngIf="producto.estado">Activo</span>
+            <span class="estado inactivo" *ngIf="!producto.estado">Inactivo</span>
+          </td>
+          <td class="actions">
+            <button class="btn-edit" (click)="editar(producto)" [disabled]="procesandoId === producto.idProducto">Editar</button>
+            <button class="btn-delete" (click)="eliminar(producto)" [disabled]="procesandoId === producto.idProducto">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" *ngIf="productosFiltrados().length === 0">No hay productos para mostrar.</div>
+  </div>
+</div>

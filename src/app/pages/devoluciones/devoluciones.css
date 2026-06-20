@@ -1,0 +1,97 @@
+@import '../proveedores/proveedores.css';
+
+.returns-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.return-card {
+  background: #fff;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  padding: 18px;
+  min-height: 230px;
+}
+
+.card-top,
+.meta,
+.metric {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-top small {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.return-card h3 {
+  color: #172033;
+  font-size: 18px;
+  margin: 16px 0 14px;
+}
+
+.return-card p {
+  color: #536174;
+  min-height: 44px;
+}
+
+.metric {
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+}
+
+.metric span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.metric strong {
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.estado {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+.estado.pendiente {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.estado.resuelto {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.estado.rechazado {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.meta {
+  align-items: flex-start;
+  border-top: 1px solid #eef2f7;
+  color: #64748b;
+  flex-direction: column;
+  font-size: 13px;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.meta span {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}

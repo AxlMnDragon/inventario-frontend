@@ -1,0 +1,88 @@
+<div class="dashboard-page">
+  <h1>Dashboard</h1>
+  <p class="subtitle">Resumen del inventario y metricas principales</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon red">📦</div>
+      <div class="stat-info">
+        <span class="stat-label">Productos</span>
+        <span class="stat-value">{{ data?.totalProductos || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">🏷️</div>
+      <div class="stat-info">
+        <span class="stat-label">Categorias</span>
+        <span class="stat-value">{{ data?.totalCategorias || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">📊</div>
+      <div class="stat-info">
+        <span class="stat-label">Stock Total</span>
+        <span class="stat-value">{{ data?.stockTotal || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">⚠️</div>
+      <div class="stat-info">
+        <span class="stat-label">Stock Bajo</span>
+        <span class="stat-value danger">{{ data?.productosStockBajo || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">🚫</div>
+      <div class="stat-info">
+        <span class="stat-label">Agotados</span>
+        <span class="stat-value danger">{{ data?.productosAgotados || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">👥</div>
+      <div class="stat-info">
+        <span class="stat-label">Usuarios</span>
+        <span class="stat-value">{{ data?.totalUsuarios || 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Movimientos del dia</h3>
+      <canvas id="movimientosChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Estado de Productos</h3>
+      <canvas id="productosChart"></canvas>
+    </div>
+  </div>
+
+  <div class="alertas-section" *ngIf="tieneAlertas">
+    <h3>Alertas de Stock</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Stock</th>
+          <th>Minimo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of alertasStock">
+          <td>{{ p.nombreProducto || '-' }}</td>
+          <td>{{ p.stock || 0 }}</td>
+          <td>{{ p.stockMinimo || 0 }}</td>
+          <td><span class="estado-alerta">⚠️ Bajo</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

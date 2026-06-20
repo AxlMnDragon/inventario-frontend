@@ -1,0 +1,43 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Devolucion</h1>
+      <p>Seguimiento de devoluciones generadas desde movimientos</p>
+    </div>
+    <button class="btn-secondary" (click)="cargar()">Actualizar</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por producto o responsable..." />
+    <select [(ngModel)]="estado">
+      <option value="">Todos los estados</option>
+      <option value="PENDIENTE">Pendiente</option>
+      <option value="RESUELTO">Resuelto</option>
+      <option value="RECHAZADO">Rechazado</option>
+    </select>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="loading" *ngIf="cargando">Cargando devoluciones...</div>
+
+  <div class="returns-grid" *ngIf="!cargando && devolucionesFiltradas().length > 0">
+    <article class="return-card" *ngFor="let item of devolucionesFiltradas(); trackBy: trackById">
+      <div class="card-top">
+        <span [class]="claseEstado(item.estado)">{{ item.estado }}</span>
+        <small>#{{ item.idDevolucion }}</small>
+      </div>
+      <h3>{{ item.producto || 'Producto no disponible' }}</h3>
+      <div class="metric">
+        <span>Cantidad</span>
+        <strong>{{ item.cantidad }}</strong>
+      </div>
+      <p>{{ item.motivo || 'Sin motivo registrado' }}</p>
+      <div class="meta">
+        <span><i class="fa-solid fa-calendar-days"></i>{{ item.fecha | date:'dd/MM/yyyy HH:mm' }}</span>
+        <span><i class="fa-solid fa-user"></i>{{ item.usuarioResponsable }}</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" *ngIf="!cargando && devolucionesFiltradas().length === 0">No hay devoluciones para mostrar.</div>
+</div>

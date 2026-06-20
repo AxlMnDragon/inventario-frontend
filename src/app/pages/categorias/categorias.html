@@ -1,0 +1,66 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Categorias</h1>
+      <p>Clasificacion comercial de los productos</p>
+    </div>
+    <button class="btn-primary" (click)="abrirNuevo()">+ Nueva categoria</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar categoria..." />
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <div class="form-card" *ngIf="mostrarFormulario">
+    <div class="form-title">{{ editando ? 'Editar categoria' : 'Nueva categoria' }}</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="form.nombre" placeholder="Ej. Laptops, Monitores, Teclados" />
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select [(ngModel)]="form.estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+      </button>
+      <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="table-card" *ngIf="!cargando">
+    <table *ngIf="categoriasFiltradas().length > 0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Categoria</th><th>Estado</th><th>Fecha registro</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let categoria of categoriasFiltradas(); trackBy: trackById">
+          <td>{{ categoria.idCategoria }}</td>
+          <td>{{ categoria.nombre }}</td>
+          <td>
+            <span class="estado activo" *ngIf="categoria.estado">Activo</span>
+            <span class="estado inactivo" *ngIf="!categoria.estado">Inactivo</span>
+          </td>
+          <td>{{ categoria.fechaRegistro | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="editar(categoria)">Editar</button>
+            <button class="btn-delete" (click)="eliminar(categoria)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" *ngIf="categoriasFiltradas().length === 0">No hay categorias para mostrar.</div>
+  </div>
+
+  <div class="loading" *ngIf="cargando">Cargando categorias...</div>
+</div>

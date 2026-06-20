@@ -1,0 +1,87 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Movimientos</h1>
+      <p>Registro de entradas, salidas y devoluciones</p>
+    </div>
+    <button class="btn-primary" (click)="abrirNuevo()">+ Nuevo movimiento</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por producto o tipo..." />
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="mensaje">{{ mensaje }}</div>
+
+  <div class="form-card" *ngIf="mostrarFormulario">
+    <div class="form-title">Nuevo movimiento</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Tipo</label>
+        <select [(ngModel)]="form.tipoMovimiento">
+          <option *ngFor="let tipo of tiposMovimiento" [ngValue]="tipo">{{ tipo }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Producto</label>
+        <select [(ngModel)]="form.idProducto">
+          <option [ngValue]="null">Seleccionar producto</option>
+          <option *ngFor="let producto of productos" [ngValue]="producto.idProducto">
+            {{ producto.nombreProducto }}
+          </option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Cantidad</label>
+        <input type="number" min="1" [(ngModel)]="form.cantidad" />
+      </div>
+      <div class="field wide">
+        <label>Observación</label>
+        <input type="text" [(ngModel)]="form.motivo" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="registrar()" [disabled]="guardando">
+        {{ guardando ? 'Registrando...' : 'Registrar' }}
+      </button>
+      <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="cargando">Cargando movimientos...</div>
+
+  <div class="table-card" *ngIf="!cargando">
+    <table *ngIf="movimientosFiltrados().length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Producto</th>
+          <th>Tipo</th>
+          <th>Cantidad</th>
+          <th>Fecha</th>
+          <th>Observación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mov of movimientosFiltrados()">
+          <td>{{ mov.idMovimiento }}</td>
+          <td>{{ mov.producto?.nombreProducto || '-' }}</td>
+          <td>
+            <span [class]="'tipo ' + mov.tipoMovimiento.toLowerCase()">
+              {{ mov.tipoMovimiento }}
+            </span>
+          </td>
+          <td>{{ mov.cantidad }}</td>
+          <td>{{ mov.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ mov.motivo || '-' }}</td>
+          <td>
+            <button class="btn-delete" (click)="eliminar(mov)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" *ngIf="movimientosFiltrados().length === 0">No hay movimientos para mostrar.</div>
+  </div>
+</div>

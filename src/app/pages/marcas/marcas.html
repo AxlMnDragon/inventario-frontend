@@ -1,0 +1,65 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Marcas</h1>
+      <p>Gestión de marcas registradas para productos</p>
+    </div>
+    <button class="btn-primary" (click)="abrirNuevo()">+ Nueva marca</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar marca..." />
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="mensaje">{{ mensaje }}</div>
+
+  <div class="form-card" *ngIf="mostrarFormulario">
+    <div class="form-title">{{ editando ? 'Editar marca' : 'Nueva marca' }}</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre de la marca</label>
+        <input type="text" [(ngModel)]="form.nombre" placeholder="Ej. Samsung, Intel, Kingston" />
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select [(ngModel)]="form.estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+      </button>
+      <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="table-card" *ngIf="!cargando">
+    <table *ngIf="marcasFiltradas().length > 0">
+      <thead>
+        <tr><th>ID</th><th>Marca</th><th>Estado</th><th>Fecha registro</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let marca of marcasFiltradas(); trackBy: trackById">
+          <td>{{ marca.idMarca }}</td>
+          <td>{{ marca.nombre }}</td>
+          <td>
+            <span class="estado activo" *ngIf="marca.estado">Activo</span>
+            <span class="estado inactivo" *ngIf="!marca.estado">Inactivo</span>
+          </td>
+          <td>{{ marca.fechaRegistro | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="editar(marca)">Editar</button>
+            <button class="btn-delete" (click)="eliminar(marca)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" *ngIf="marcasFiltradas().length === 0">No hay marcas para mostrar.</div>
+  </div>
+
+  <div class="loading" *ngIf="cargando">Cargando marcas...</div>
+</div>

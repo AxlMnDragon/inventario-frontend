@@ -1,0 +1,13 @@
+@import '../proveedores/proveedores.css';
+
+.movement-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 1000px) {
+  .movement-grid {
+    grid-template-columns: 1fr;
+  }
+}

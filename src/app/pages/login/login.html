@@ -1,0 +1,61 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <h1>COMPUTERSHOP</h1>
+      <p>Sistema de Gestión de Inventario</p>
+    </div>
+
+    <div class="login-form">
+
+      <div class="input-group">
+
+        <label>Usuario</label>
+
+        <input
+          type="text"
+          [(ngModel)]="nombreUsuario"
+          placeholder="Ingrese su usuario"
+        />
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Contraseña</label>
+
+        <div class="password-container">
+
+          <input
+            [type]="mostrarPassword ? 'text' : 'password'"
+            [(ngModel)]="password"
+            placeholder="Ingrese su contraseña"
+          />
+
+          <span
+            class="eye"
+            (click)="togglePassword()"
+          >
+            {{ mostrarPassword ? '◉' : '◎' }}
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        class="login-btn"
+        (click)="iniciarSesion()"
+        [disabled]="cargando"
+      >
+        {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+      <div class="mensaje" *ngIf="mensaje">{{ mensaje }}</div>
+
+    </div>
+
+  </div>
+
+</div>

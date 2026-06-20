@@ -1,0 +1,79 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Auditoria</h1>
+      <p>Registro automatico de operaciones criticas del sistema</p>
+    </div>
+    <button class="btn-secondary" (click)="cargar()">Actualizar</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por usuario, accion o entidad..." />
+    <select [(ngModel)]="modulo">
+      <option value="">Todos los modulos</option>
+      <option *ngFor="let item of modulos()" [value]="item">{{ item }}</option>
+    </select>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="loading" *ngIf="cargando">Cargando auditoria...</div>
+
+  <div class="table-card" *ngIf="!cargando">
+    <table *ngIf="registrosFiltrados().length > 0">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Accion</th>
+          <th>Modulo</th>
+          <th>Registro</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of registrosFiltrados(); trackBy: trackById">
+          <td>{{ item.fecha | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td>
+            <strong>{{ item.usuario }}</strong>
+            <small>{{ item.nombreCuenta }}</small>
+          </td>
+          <td>{{ item.rolUsuario }}</td>
+          <td>{{ item.accion }}</td>
+          <td>{{ item.modulo }}</td>
+          <td>{{ item.entidad }} #{{ item.entidadId || '-' }}</td>
+          <td><button class="btn-edit" (click)="verDetalle(item)">Ver</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" *ngIf="registrosFiltrados().length === 0">No hay registros de auditoria.</div>
+  </div>
+
+  <div class="detail-panel" *ngIf="seleccionado">
+    <div class="detail-card">
+      <div class="detail-header">
+        <div>
+          <h2>{{ seleccionado.accion }}</h2>
+          <p>{{ seleccionado.descripcion }}</p>
+        </div>
+        <button class="btn-secondary" (click)="cerrarDetalle()">Cerrar</button>
+      </div>
+      <div class="detail-grid">
+        <div><span>Usuario</span><strong>{{ seleccionado.usuario }}</strong></div>
+        <div><span>Cuenta</span><strong>{{ seleccionado.nombreCuenta }}</strong></div>
+        <div><span>Rol</span><strong>{{ seleccionado.rolUsuario }}</strong></div>
+        <div><span>Fecha servidor</span><strong>{{ seleccionado.fecha | date:'dd/MM/yyyy HH:mm:ss' }}</strong></div>
+      </div>
+      <div class="values-grid">
+        <div>
+          <h3>Valor anterior</h3>
+          <pre>{{ seleccionado.valorAnterior || 'Sin valor anterior' }}</pre>
+        </div>
+        <div>
+          <h3>Valor nuevo</h3>
+          <pre>{{ seleccionado.valorNuevo || 'Sin valor nuevo' }}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

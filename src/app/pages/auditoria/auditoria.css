@@ -1,0 +1,103 @@
+@import '../proveedores/proveedores.css';
+
+td strong,
+td small {
+  display: block;
+}
+
+td small {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.detail-panel {
+  align-items: center;
+  background: rgba(15, 23, 42, .35);
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  padding: 24px;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 50;
+}
+
+.detail-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .22);
+  max-height: 88vh;
+  max-width: 980px;
+  overflow: auto;
+  padding: 22px;
+  width: min(980px, 100%);
+}
+
+.detail-header,
+.detail-grid,
+.values-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-header {
+  align-items: start;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 18px;
+}
+
+.detail-header h2 {
+  color: #172033;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.detail-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+.detail-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: 18px;
+}
+
+.detail-grid div {
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.detail-grid span {
+  color: #64748b;
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.values-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.values-grid h3 {
+  color: #172033;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+pre {
+  background: #0f172a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+  margin: 0;
+  min-height: 120px;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

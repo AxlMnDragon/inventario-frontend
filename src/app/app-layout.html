@@ -1,0 +1,46 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <h1>COMPUTER<span>SHOP</span></h1>
+      <p>Inventario</p>
+    </div>
+
+    <nav class="menu">
+      <div class="menu-label">Menu principal</div>
+
+      @for (item of menuItems; track item.code) {
+        <a [routerLink]="item.route" routerLinkActive="active">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="welcome">
+        Hola, <strong>{{ nombreEmpleado }}</strong>
+      </div>
+
+      <div class="user-menu">
+        <button class="user-btn" (click)="mostrarMenu = !mostrarMenu">
+          <span>{{ nombreCompletoConRol }}</span>
+          <span class="arrow">▼</span>
+        </button>
+
+        @if (mostrarMenu) {
+          <div class="dropdown">
+            <button class="dropdown-item danger" (click)="logout()">
+              <i class="fa-solid fa-sign-out-alt"></i> Cerrar sesion
+            </button>
+          </div>
+        }
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "8249d9a0-b49a-4234-ac4f-0b6e9803c44d"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -25,7 +26,9 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+
+              "node_modules/font-awesome/css/font-awesome.min.css",
+  "src/styles.css"
             ]
           },
           "configurations": {

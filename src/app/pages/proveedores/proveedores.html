@@ -1,0 +1,86 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Proveedores</h1>
+      <p>Empresas y contactos que abastecen el inventario</p>
+    </div>
+    <button class="btn-primary" (click)="abrirNuevo()">+ Nuevo proveedor</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por proveedor, RUC, telefono o correo..." />
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="mensaje">{{ mensaje }}</div>
+
+  <div class="form-card" *ngIf="mostrarFormulario">
+    <div class="form-title">{{ editando ? 'Editar proveedor' : 'Nuevo proveedor' }}</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Proveedor</label>
+        <input type="text" [(ngModel)]="form.nombreProveedor" placeholder="Nombre comercial" />
+      </div>
+      <div class="field">
+        <label>RUC</label>
+        <input type="text" [(ngModel)]="form.ruc" placeholder="Documento tributario" />
+      </div>
+      <div class="field">
+        <label>Telefono</label>
+        <input type="text" [(ngModel)]="form.telefono" placeholder="Numero de contacto" />
+      </div>
+      <div class="field">
+        <label>Correo</label>
+        <input type="email" [(ngModel)]="form.correo" placeholder="ventas@proveedor.com" />
+      </div>
+      <div class="field wide">
+        <label>Direccion</label>
+        <input type="text" [(ngModel)]="form.direccion" placeholder="Direccion fiscal o almacen" />
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <select [(ngModel)]="form.estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+      </button>
+      <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="table-card" *ngIf="!cargando">
+    <table *ngIf="proveedoresFiltrados().length > 0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Proveedor</th><th>RUC</th><th>Telefono</th><th>Correo</th><th>Estado</th><th>Registro</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let proveedor of proveedoresFiltrados(); trackBy: trackById">
+          <td>{{ proveedor.idProveedor }}</td>
+          <td>{{ proveedor.nombreProveedor }}</td>
+          <td>{{ proveedor.ruc || '-' }}</td>
+          <td>{{ proveedor.telefono || '-' }}</td>
+          <td>{{ proveedor.correo || '-' }}</td>
+          <td>
+            <span class="estado activo" *ngIf="proveedor.estado">Activo</span>
+            <span class="estado inactivo" *ngIf="!proveedor.estado">Inactivo</span>
+          </td>
+          <td>{{ proveedor.fechaRegistro | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="editar(proveedor)">Editar</button>
+            <button class="btn-delete" (click)="eliminar(proveedor)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty" *ngIf="proveedoresFiltrados().length === 0">No hay proveedores para mostrar.</div>
+  </div>
+
+  <div class="loading" *ngIf="cargando">Cargando proveedores...</div>
+</div>

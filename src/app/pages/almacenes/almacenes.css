@@ -1,0 +1,59 @@
+@import '../proveedores/proveedores.css';
+
+.warehouse-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  margin-bottom: 22px;
+}
+
+.warehouse-card {
+  background: #fff;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 150px;
+  padding: 18px;
+  text-align: left;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.warehouse-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
+  transform: translateY(-1px);
+}
+
+.warehouse-card i {
+  color: #2563eb;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.warehouse-card strong,
+.warehouse-card span,
+.warehouse-card small {
+  display: block;
+}
+
+.warehouse-card strong {
+  color: #172033;
+  font-size: 17px;
+}
+
+.warehouse-card span {
+  color: #5f6b7a;
+  margin-top: 4px;
+}
+
+.warehouse-card small {
+  color: #167a2f;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
